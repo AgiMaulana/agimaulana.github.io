@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://agimaulana.github.io/sitemap.xml
+Sitemap: https://agimaulana.my.id/sitemap.xml
 
 # AI Agents / LLMs
 # Personal website of Agi Maulana - Lead Mobile Engineer
