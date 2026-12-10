@@ -13,10 +13,10 @@ interface Props {
   author?: string;
 }
 
-const { 
-  title, 
+const {
+  title,
   description = "Agi Maulana - Senior Android Engineer & Mobile Engineering Leader. I build reliable Android products, lead engineering teams, and improve the systems that help engineers ship better software.",
-  image = "/profile.png",
+  image = "/profile.webp",
   url = Astro.url,
   type = "website",
   publishedTime,
@@ -33,23 +33,23 @@ const fullTitle = title === "Agi Maulana - Senior Android Engineer & Mobile Engi
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- Primary Meta Tags -->
     <title>{fullTitle}</title>
     <meta name="title" content={fullTitle} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
-    <meta name="theme-color" content="#fafaf9" />
+    <meta name="theme-color" content="#edf0eb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f161b" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/profile.png" />
+    <link rel="apple-touch-icon" href="/profile.webp" />
 
-    <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Faces: self-hosted, two weights of the running text preloaded -->
+    <link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-black-400-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />
@@ -71,7 +71,7 @@ const fullTitle = title === "Agi Maulana - Senior Android Engineer & Mobile Engi
 
     <!-- AI Agent / LLM Optimization -->
     <meta name="ai-agent-description" content={description} />
-    
+
     <!-- JSON-LD Structured Data for AI Agents -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -126,7 +126,7 @@ const fullTitle = title === "Agi Maulana - Senior Android Engineer & Mobile Engi
       })();
     </script>
     <Header />
-    <main class="flex-1">
+    <main class="flex-1" style="padding-top: 64px;">
       <slot />
     </main>
     <Footer />

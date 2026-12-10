@@ -2,15 +2,39 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="border-t border-[var(--border)] py-8 mt-16">
-  <div class="container-custom">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
-      <span>&copy; {currentYear} Agi Maulana</span>
-      <div class="flex items-center gap-6">
-        <a href="https://github.com/AgiMaulana" target="_blank" rel="noopener" class="hover:text-[var(--text)] transition-colors">GitHub</a>
-        <a href="https://www.linkedin.com/in/agimaulana/" target="_blank" rel="noopener" class="hover:text-[var(--text)] transition-colors">LinkedIn</a>
-        <a href="mailto:agimaulana.dex@gmail.com" class="hover:text-[var(--text)] transition-colors">Email</a>
+<footer style="border-top: 1px solid var(--rule); margin-top: 72px;">
+  <div class="sheet">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between" style="padding: 36px 0 44px;">
+      <div>
+        <p class="label" style="margin-bottom: 6px;">Record kept by</p>
+        <p style="font-family: var(--font-display); font-size: 20px; letter-spacing: -0.02em;">Agi Maulana</p>
+        <p style="font-size: 14px; color: var(--ink-3); margin-top: 4px;">Jakarta, Indonesia · {currentYear}</p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-14 gap-y-8">
+        <div>
+          <p class="label" style="margin-bottom: 8px;">Write</p>
+          <a href="mailto:agimaulana.dex@gmail.com" class="hover-link" style="font-size: 14px;">agimaulana.dex@gmail.com</a>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom: 8px;">Elsewhere</p>
+          <div class="flex flex-col gap-1" style="font-size: 14px;">
+            <a href="https://www.linkedin.com/in/agimaulana/" target="_blank" rel="noopener" class="hover-link">LinkedIn</a>
+            <a href="https://github.com/AgiMaulana" target="_blank" rel="noopener" class="hover-link">GitHub</a>
+            <a href="https://medium.com/@agimaulana" target="_blank" rel="noopener" class="hover-link">Medium</a>
+          </div>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom: 8px;">Sections</p>
+          <div class="flex flex-col gap-1" style="font-size: 14px;">
+            <a href="/" class="hover-link">Record</a>
+            <a href="/about" class="hover-link">About</a>
+            <a href="/blog" class="hover-link">Writing</a>
+          </div>
+        </div>
       </div>
     </div>
+
+    <p class="note" style="padding-bottom: 28px; transform: rotate(-0.6deg);">— end of chart</p>
   </div>
 </footer>

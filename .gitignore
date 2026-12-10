@@ -25,3 +25,6 @@ npm-debug.log*
 
 # Testing
 coverage/
+
+.commandcode
+.impeccable/config.local.json

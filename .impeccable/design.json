@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T22:40:00.000Z",
+  "title": "Design System: Agi Maulana — Engineering Record",
+  "extensions": {
+    "colorMeta": {
+      "chart-paper": { "role": "neutral", "displayName": "Chart Paper", "canonical": "#edf0eb", "tonalRamp": ["#202a25", "#2f3c35", "#415049", "#586863", "#74837d", "#96a39d", "#c2cbc4", "#edf0eb"] },
+      "chart-paper-raised": { "role": "neutral", "displayName": "Raised Chart Paper", "canonical": "#f4f6f1", "tonalRamp": ["#232c27", "#313b35", "#454f49", "#5c6862", "#78847e", "#9ba7a1", "#c8d0ca", "#f4f6f1"] },
+      "panel-wash": { "role": "neutral", "displayName": "Panel Wash", "canonical": "#e2e7e0", "tonalRamp": ["#1e2621", "#2c352f", "#3f4942", "#556059", "#707b74", "#94a099", "#c3cbc5", "#e2e7e0"] },
+      "ink": { "role": "primary", "displayName": "Blue-Black Ink", "canonical": "#1b2a33", "tonalRamp": ["#0b1216", "#111d24", "#1b2a33", "#2a3d49", "#41565f", "#6b7f88", "#a4b2b8", "#dde4e6"] },
+      "ink-secondary": { "role": "primary", "displayName": "Secondary Ink", "canonical": "#41565f", "tonalRamp": ["#0d151a", "#16222a", "#22333c", "#304650", "#41565f", "#6b8088", "#a4b3b7", "#dde4e5"] },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#566a73", "tonalRamp": ["#101719", "#1a2427", "#28353a", "#3b4b51", "#566a73", "#7f9299", "#b2bec2", "#e1e7e8"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#c7cec5", "tonalRamp": ["#232822", "#333a31", "#4a534a", "#647063", "#879385", "#adb7ab", "#d3d9d1", "#c7cec5"] },
+      "hairline-strong": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "#97a49e", "tonalRamp": ["#1c2521", "#2a352f", "#3d4943", "#536059", "#6e7c75", "#97a49e", "#c3ccc7", "#e7ece9"] },
+      "flag-red": { "role": "secondary", "displayName": "Flag Red", "canonical": "#b23a2c", "tonalRamp": ["#3d100b", "#5e1a12", "#7e241a", "#b23a2c", "#c96352", "#df9a8c", "#f0ccc4", "#fbeae6"] },
+      "measurement-blue": { "role": "tertiary", "displayName": "Measurement Blue", "canonical": "#2c6b93", "tonalRamp": ["#0d2230", "#143447", "#1e4b66", "#2c6b93", "#4e90b8", "#8dbdd6", "#c3dcea", "#e9f3f8"] },
+      "night-shift-paper": { "role": "neutral", "displayName": "Night Shift Paper", "canonical": "#0f161b", "tonalRamp": ["#070b0e", "#0b1116", "#0f161b", "#151f26", "#1c2a33", "#2c3d47", "#8b9aa1", "#e7e9de"] },
+      "night-shift-flag": { "role": "secondary", "displayName": "Night Shift Flag", "canonical": "#e57a67", "tonalRamp": ["#2a120e", "#4a211a", "#743428", "#a2503e", "#e57a67", "#eda898", "#f5cec3", "#fbeae6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Chart Head", "purpose": "Name, page title, section headings, and every recorded figure." },
+      "headline": { "displayName": "Section Head", "purpose": "Section headings placed on the time axis." },
+      "title": { "displayName": "Entry Title", "purpose": "Roles, projects and education entries; body face at 700." },
+      "body": { "displayName": "Record Text", "purpose": "Running copy, capped at 58ch; table cells at 14–15px." },
+      "label": { "displayName": "Field Label", "purpose": "Column heads, field names, dates; 11px floor." },
+      "annotation": { "displayName": "Scorer's Hand", "purpose": "Provenance notes beside figures, and the closing line." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The single authored moment: the timeline axis draws once, 1.4s." },
+      { "name": "ease-state", "value": "0.15s ease", "purpose": "Hover and colour transitions on links, buttons and rows." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "record-fold", "value": "900px" },
+      { "name": "chart-collapse", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action a page is built around: email.",
+      "html": "<a class=\"ds-btn-primary\" href=\"mailto:agimaulana.dex@gmail.com\">Email me</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.55em; padding: 11px 18px; border: 1px solid var(--ink, #1b2a33); border-radius: 2px; background: var(--ink, #1b2a33); color: var(--paper, #edf0eb); font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; } .ds-btn-primary:hover { background: var(--measure, #2c6b93); border-color: var(--measure, #2c6b93); color: var(--paper-raised, #f4f6f1); } .ds-btn-primary:focus-visible { outline: 2px solid var(--measure, #2c6b93); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting destinations: LinkedIn, GitHub, Medium.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">LinkedIn</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 0.55em; padding: 11px 18px; border: 1px solid var(--rule-strong, #97a49e); border-radius: 2px; background: transparent; color: var(--ink-2, #41565f); font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; } .ds-btn-secondary:hover { border-color: var(--ink, #1b2a33); background: var(--paper-raised, #f4f6f1); color: var(--ink, #1b2a33); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--measure, #2c6b93); outline-offset: 2px; }"
+    },
+    {
+      "name": "Record Panel",
+      "kind": "card",
+      "refersTo": "record-panel",
+      "description": "A ruled field list: the admission record at the top of the page, the contact block at the end.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-panel-head\">Admission record</p><dl><div class=\"ds-panel-row\"><dt>Status</dt><dd><span class=\"ds-flag\">Open to roles</span></dd></div><div class=\"ds-panel-row\"><dt>Based</dt><dd>Jakarta, Indonesia</dd></div></dl></div>",
+      "css": ".ds-panel { border: 1px solid var(--ink, #1b2a33); background: var(--paper-raised, #f4f6f1); font-family: 'Familjen Grotesk', system-ui, sans-serif; color: var(--ink, #1b2a33); } .ds-panel-head { margin: 0; padding: 11px 14px; border-bottom: 1px solid var(--ink, #1b2a33); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; } .ds-panel dl { margin: 0; } .ds-panel-row { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 8px; padding: 10px 14px; border-top: 1px solid var(--rule, #c7cec5); font-size: 13.5px; } .ds-panel-row:first-child { border-top: 0; } .ds-panel dt { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3, #566a73); } .ds-panel dd { margin: 0; } .ds-flag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--flag, #b23a2c); } .ds-flag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--flag, #b23a2c); }"
+    },
+    {
+      "name": "Observation Table",
+      "kind": "custom",
+      "refersTo": "obs",
+      "description": "The page's core component: a measured figure with its date and hand-written provenance in one row.",
+      "html": "<table class=\"ds-obs\"><caption>Observations</caption><thead><tr><th>Measure</th><th>Figure</th><th>Recorded</th><th>Provenance</th></tr></thead><tbody><tr><th scope=\"row\">Crash-free rate, after cutover</th><td class=\"ds-value\">99.8%</td><td class=\"ds-when\">shortly after release</td><td class=\"ds-note\">measured on the rewritten app once live</td></tr></tbody></table>",
+      "css": ".ds-obs { width: 100%; border-collapse: collapse; text-align: left; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-obs caption { caption-side: top; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3, #566a73); padding-bottom: 8px; } .ds-obs thead th { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3, #566a73); border-bottom: 1px solid var(--ink, #1b2a33); padding: 7px 12px 7px 0; text-align: left; } .ds-obs tbody th { font-weight: 400; color: var(--ink-2, #41565f); border-bottom: 1px solid var(--rule, #c7cec5); padding: 15px 14px 15px 0; text-align: left; } .ds-obs tbody td { border-bottom: 1px solid var(--rule, #c7cec5); padding: 15px 14px 15px 0; color: var(--ink-2, #41565f); font-size: 15px; } .ds-value { color: var(--ink, #1b2a33) !important; font-family: 'Archivo Black', system-ui, sans-serif; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; } .ds-when { color: var(--ink-3, #566a73); font-size: 13.5px; white-space: nowrap; } .ds-note { font-family: 'Architects Daughter', cursive; color: var(--flag, #b23a2c); font-size: 15px; line-height: 1.42; }"
+    },
+    {
+      "name": "Section Row with Year Gutter",
+      "kind": "custom",
+      "refersTo": "chart-row",
+      "description": "Every section sits on the time axis: an 84px gutter carrying the year, a tick and a hairline.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-gutter\"><span class=\"ds-year\">2023</span></div><div class=\"ds-body\"><h2>The rewrite</h2><p>Two paragraphs of record text, capped at 58ch.</p></div></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 84px minmax(0,1fr); font-family: 'Familjen Grotesk', system-ui, sans-serif; } .ds-gutter { position: relative; border-right: 1px solid var(--rule, #c7cec5); padding: 0 14px 0 0; text-align: right; } .ds-year { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--ink-3, #566a73); font-variant-numeric: tabular-nums; } .ds-year::after { content: ''; display: block; width: 14px; height: 1px; background: var(--rule-strong, #97a49e); margin: 8px 0 0 auto; } .ds-body { padding-left: 28px; } .ds-body h2 { font-family: 'Archivo Black', system-ui, sans-serif; font-weight: 400; font-size: 2rem; line-height: 1.1; letter-spacing: -.022em; margin: 0; color: var(--ink, #1b2a33); } .ds-body p { max-width: 58ch; color: var(--ink-2, #41565f); line-height: 1.62; margin-top: 12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Observation Chart",
+    "overview": "The site is a record someone kept, not a page someone designed. It borrows the object a hospital uses to follow a patient over time: a ruled sheet with a time axis across the top, parameter rows down the side, figures entered in ink, and a margin where the person filling it in writes what the number actually meant. The sheet is the page; the chart's furniture is the layout.\n\nTwo inks carry all meaning. Blue-black ink writes the record. A single flag red marks the abnormal — availability, abort criteria, an annotation that changes how a figure reads. A measurement blue appears only where a figure is being referenced or acted on. Nothing else is coloured, and nothing is decorated to look clinical: the paper is paper, the rules are rules, and the handwriting is handwriting because a person filled this in.\n\nDensity is deliberate and quiet in equal measure. Sections sit on a real time axis and advance irreversibly from 2019 to now, so the page reads as forward innings rather than a stack of interchangeable blocks. Tables do the work a chart does: a measure, a figure, the date it was recorded, and the provenance in a hand beside it.",
+    "keyCharacteristics": [
+      "Ruled record sheets, not cards: tables with real column heads and 1px rules.",
+      "A year gutter that runs the page as its time axis.",
+      "Two-ink semantics: ink for the record, flag red for anything abnormal or open.",
+      "One plotted figure carrying real graph paper; no grid anywhere else.",
+      "Hand annotations in Architects Daughter beside measured figures.",
+      "Dark mode is the same chart on night shift, not a different product."
+    ],
+    "rules": [
+      { "name": "The Two-Ink Rule", "body": "Ink writes the record, red flags what is abnormal or open, blue marks what can be acted on. Any third accent is a defect.", "section": "colors" },
+      { "name": "The Cool Paper Rule", "body": "The field is cool chart paper (#edf0eb), never warm cream or beige. Warmth is what this world is not.", "section": "colors" },
+      { "name": "The Figure Rule", "body": "If a number is stated, it is set in the display face with tabular figures and it sits beside its date and its source. A number without provenance is a claim, and claims are not allowed here.", "section": "typography" },
+      { "name": "The No-Kicker Rule", "body": "No eyebrow, overline or category label sits above a heading. Headings carry their own weight; the year in the gutter does the only orienting work.", "section": "typography" }
+    ],
+    "dos": [
+      "Do set every measured figure in the display face with tabular figures, and place its date and provenance beside it in the same row.",
+      "Do put each section on the time axis: a year, a tick, a hairline in the 84px gutter.",
+      "Do use 2px ink rules for section boundaries and 1px hairlines inside records.",
+      "Do keep graph paper inside figures that actually plot, and give that figure a real axis and real milestones.",
+      "Do use flag red sparingly: availability, abort criteria, hand annotation, the final milestone.",
+      "Do fold tables and figures on phones rather than shipping sub-12px chart labels."
+    ],
+    "donts": [
+      "Don't build the page from equal cards, icon tiles or a grid of project cards; a record is rows in a table.",
+      "Don't present a headline metric block — a big number with a small caption in a row of four is the category default this world refuses.",
+      "Don't add a kicker, eyebrow or overline above a heading.",
+      "Don't warm the paper into cream, or tint neutrals arbitrarily; the two inks and the cool paper are the system.",
+      "Don't use a third accent colour, a gradient, a glow, or a hard offset shadow.",
+      "Don't render a chart with invented data, invented thresholds or an invented composite score; if the source has no such number, the chart does not plot it.",
+      "Don't set functional text below 11px, and never below 14px for body copy."
+    ]
+  }
+}

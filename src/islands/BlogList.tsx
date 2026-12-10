@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 interface Post {
   title: string;
@@ -10,14 +10,18 @@ interface Post {
 
 function formatDate(dateStr: string): string {
   try {
-    return new Date(dateStr).toLocaleDateString('en-US', {
+    return new Date(dateStr).toLocaleDateString('en-GB', {
       year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+      month: 'short',
+      day: 'numeric',
     });
   } catch {
     return dateStr;
   }
+}
+
+function plainText(html: string): string {
+  return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 }
 
 export default function BlogList() {
@@ -74,15 +78,9 @@ export default function BlogList() {
           if (!res.ok) continue;
 
           const contentType = res.headers.get('content-type') || '';
-          let parsed: unknown;
+          const parsed: unknown = contentType.includes('json') ? await res.json() : await res.text();
 
-          if (contentType.includes('json')) {
-            parsed = await res.json();
-          } else {
-            parsed = await res.text();
-          }
-
-          setPosts(source.parse(parsed).slice(0, 6));
+          setPosts(source.parse(parsed).slice(0, 8));
           setLoading(false);
           return;
         } catch (e) {
@@ -101,12 +99,12 @@ export default function BlogList() {
 
   if (loading) {
     return (
-      <div className="divide-y divide-[var(--border)]" aria-busy="true">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="py-6">
-            <div className="h-5 bg-[var(--bg-subtle)] rounded w-3/4 mb-3"></div>
-            <div className="h-4 bg-[var(--bg-subtle)] rounded w-full mb-2"></div>
-            <div className="h-4 bg-[var(--bg-subtle)] rounded w-2/3"></div>
+      <div aria-busy="true">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} style={{ padding: '18px 0', borderBottom: '1px solid var(--rule)' }}>
+            <div style={{ height: 10, width: 92, background: 'var(--panel)', borderRadius: 1 }} />
+            <div style={{ height: 16, width: '68%', background: 'var(--panel)', marginTop: 12, borderRadius: 1 }} />
+            <div style={{ height: 10, width: '92%', background: 'var(--panel)', marginTop: 10, borderRadius: 1 }} />
           </div>
         ))}
         <p className="sr-only">Loading posts from Medium</p>
@@ -116,24 +114,14 @@ export default function BlogList() {
 
   if (error) {
     return (
-      <div className="py-8 border border-[var(--border)] rounded-md px-6">
-        <p className="text-[var(--text-secondary)] mb-1">Posts could not be loaded from Medium.</p>
-        <p className="text-sm text-[var(--text-muted)] mb-4">
-          The feed may be temporarily unavailable. You can retry, or read all posts directly on Medium.
+      <div style={{ border: '1px solid var(--ink)', background: 'var(--paper-raised)', padding: '20px 22px' }}>
+        <p style={{ fontWeight: 700 }}>The feed did not answer.</p>
+        <p style={{ color: 'var(--ink-2)', fontSize: 14.5, marginTop: 4 }}>
+          Medium's RSS endpoint may be temporarily unavailable. Retry, or read everything on Medium.
         </p>
-        <div className="flex gap-3">
-          <button
-            onClick={() => window.location.reload()}
-            className="btn-secondary text-sm"
-          >
-            Retry
-          </button>
-          <a
-            href="https://medium.com/@agimaulana"
-            target="_blank"
-            rel="noopener"
-            className="btn-secondary text-sm"
-          >
+        <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
+          <button onClick={() => window.location.reload()} className="btn">Retry</button>
+          <a href="https://medium.com/@agimaulana" target="_blank" rel="noopener" className="btn btn-secondary">
             Open Medium
           </a>
         </div>
@@ -143,40 +131,67 @@ export default function BlogList() {
 
   if (posts.length === 0) {
     return (
-      <div className="py-8">
-        <p className="text-[var(--text-secondary)] mb-1">No posts yet.</p>
-        <p className="text-sm text-[var(--text-muted)]">
-          New writing appears here. Until then, <a href="https://medium.com/@agimaulana" target="_blank" rel="noopener" className="hover-link">visit Medium</a>.
+      <div style={{ border: '1px solid var(--rule)', padding: '20px 22px' }}>
+        <p style={{ fontWeight: 700 }}>No posts recorded yet.</p>
+        <p style={{ color: 'var(--ink-2)', fontSize: 14.5, marginTop: 4 }}>
+          New writing appears here. Until then,{' '}
+          <a href="https://medium.com/@agimaulana" target="_blank" rel="noopener" className="link">
+            the Medium archive
+          </a>{' '}
+          has everything.
         </p>
       </div>
     );
   }
 
   return (
-    <div className="divide-y divide-[var(--border)]">
+    <div>
       {posts.map((post) => (
-        <div key={post.url} className="py-6">
-          <h2 className="text-lg font-semibold mb-1">
-            <a href={post.url} target="_blank" rel="noopener" className="hover:text-[var(--accent)] transition-colors">
+        <article
+          key={post.url}
+          style={{ padding: '20px 0', borderBottom: '1px solid var(--rule)' }}
+        >
+          <div style={{ display: 'flex', gap: 14, alignItems: 'baseline', flexWrap: 'wrap' }}>
+            <time
+              dateTime={post.date_published}
+              className="label"
+              style={{ fontVariantNumeric: 'tabular-nums' }}
+            >
+              {formatDate(post.date_published)}
+            </time>
+            {post.tags?.length > 0 && (
+              <span className="note" style={{ fontSize: 13 }}>
+                {post.tags.slice(0, 3).join(' · ')}
+              </span>
+            )}
+          </div>
+
+          <h2 style={{ marginTop: 8, fontSize: '1.22rem', lineHeight: 1.15 }}>
+            <a
+              href={post.url}
+              target="_blank"
+              rel="noopener"
+              style={{ textDecoration: 'none', color: 'var(--ink)' }}
+            >
               {post.title}
             </a>
           </h2>
-          <p className="text-[var(--text-secondary)] text-sm mb-3 line-clamp-3">
-            {post.description?.replace(/<[^>]*>/g, '').slice(0, 250)}
+
+          <p style={{ color: 'var(--ink-2)', fontSize: 15, marginTop: 8, maxWidth: '58ch' }}>
+            {plainText(post.description).slice(0, 220)}
+            {plainText(post.description).length > 220 ? '…' : ''}
           </p>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
-            <time dateTime={post.date_published}>
-              {formatDate(post.date_published)}
-            </time>
-            {post.tags && post.tags.length > 0 && (
-              <div className="flex gap-2">
-                {post.tags.slice(0, 3).map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
+
+          <a
+            href={post.url}
+            target="_blank"
+            rel="noopener"
+            className="link"
+            style={{ display: 'inline-block', marginTop: 10, fontSize: 13.5 }}
+          >
+            Read on Medium
+          </a>
+        </article>
       ))}
     </div>
   );
