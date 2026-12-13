@@ -60,8 +60,10 @@ off against each other.
   2022). Education: Telkom University.
 - Open roles targeted: Senior Android Engineer, Lead Android Engineer, Staff/Principal Android
   Engineer, Mobile Engineering Manager.
-- Undecided: analytics, contact forms, or any third-party service beyond the Medium RSS feed and
-  Google Fonts. Do not invent them.
+- Analytics: Cloudflare Web Analytics, cookieless and beacon-only, site `agimaulana.cv`, wired in
+  `src/layouts/BaseLayout.astro`. Private dashboard; nothing is displayed publicly.
+- Undecided: contact forms, or any third-party service beyond the Medium RSS feed, Google Fonts,
+  and that beacon. Do not invent them.
 - No employer-internal detail beyond what the site already publishes.
 
 ## Brand Commitments
