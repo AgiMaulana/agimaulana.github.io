@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+---
+
+<BaseLayout
+  title="Projects"
+  description="ProxyMaxx and xenv: two open records of developer tooling — a native macOS HTTP/HTTPS debugging proxy, and a CLI that keeps secrets out of an AI agent's transcript."
+>
+  <section class="sheet" style="padding-top: 52px;">
+    <h1>Projects</h1>
+    <p class="prose" style="margin-top: 16px;">
+      Two tools, each built to remove one specific friction: seeing exactly what an app sends over
+      the network, and keeping secrets out of an AI agent's transcript. Both run from the command
+      line; one also has a native Mac app.
+    </p>
+    <p style="margin-top: 14px;">
+      <a
+        id="projects-cta"
+        href="https://github.com/AgiMaulana?tab=repositories"
+        target="_blank"
+        rel="noopener"
+        class="link"
+        style="font-size: 14px;"
+      >
+        All repositories on GitHub
+      </a>
+    </p>
+  </section>
+
+  <section class="sheet" style="margin-top: 44px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Now</span></div>
+      <div class="body">
+        <table class="obs">
+          <caption>Project register</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 20%;">Project</th>
+              <th scope="col" style="width: 24%;">Kind</th>
+              <th scope="col">What it does</th>
+              <th scope="col" style="width: 17%;">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            {projects.map((p) => (
+              <tr>
+                <th scope="row">
+                  <a class="link" href={`/projects/${p.slug}`} style="font-weight: 700;">{p.name}</a>
+                </th>
+                <td data-label="Kind">
+                  {p.kind}
+                  <span class="sub">{p.builtWith}</span>
+                </td>
+                <td data-label="What it does">{p.summary}</td>
+                <td class="when" data-label="State">{p.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Why</span></div>
+      <div class="body">
+        <h2>A record of small, sharp tools</h2>
+        <div class="prose" style="margin-top: 12px;">
+          <p>
+            Both come from the same habit: when a step in the debugging or release loop is slow,
+            opaque or easy to get wrong, make it a command. One makes the network legible. The other
+            keeps secrets out of the place they leak most easily — a transcript.
+          </p>
+          <p>
+            Each record states what the tool does, how it is built and how it is verified, with the
+            artifact itself leading. Nothing is claimed that the repository does not show.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

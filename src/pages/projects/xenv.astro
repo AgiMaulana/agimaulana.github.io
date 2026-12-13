@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+
+const repo = 'https://github.com/AgiMaulana/xenv';
+
+const demo = [
+  {
+    cmd: 'xenv read --json',
+    out: '{"keys":{"API_KEY":"<redacted>","DATABASE_URL":"<redacted>"},"source":"environment"}',
+  },
+  {
+    cmd: 'xenv check DATABASE_URL --json',
+    out: '{"exists":true,"key":"DATABASE_URL","source":"environment","state":"available"}',
+  },
+  {
+    cmd: 'xenv inject API_KEY -- sh -c \'curl -H "Authorization: Bearer $API_KEY" https://api.example.com\'',
+  },
+];
+
+const capabilities = [
+  {
+    capability: 'Redacted reads',
+    does: 'xenv read lists every key with the value replaced by <redacted>, from the process environment or a secret file, and reports which source it read.',
+  },
+  {
+    capability: 'Existence checks',
+    does: 'xenv check reports <available> or <not-exist>, and exits 1 when the key is missing — so it drops straight into a shell condition.',
+  },
+  {
+    capability: 'Process injection',
+    does: 'xenv inject KEY -- COMMAND puts the secret in the child process’s environment. It is gone when the child exits and never enters the parent shell.',
+  },
+  {
+    capability: 'Safe exports',
+    does: 'xenv export --derive writes a shell export command for a differently named variable. It refuses to print that command to an interactive terminal, so it is used with eval.',
+  },
+  {
+    capability: 'CI sync',
+    does: 'xenv sync pushes keys to Codemagic, or to any store through a per-key hook, naming keys and statuses and never values.',
+  },
+  {
+    capability: 'Agent-ready JSON',
+    does: '--json gives machine-readable output and names the source it actually read, including the process-environment fallback when a file is missing.',
+  },
+];
+
+const commands = [
+  { command: 'read', does: 'List every key, values redacted, from the environment or a file.' },
+  { command: 'check', does: 'Report whether one key is available; exit 1 when it is not.' },
+  { command: 'inject', does: 'Put keys in a child process’s environment for one command.' },
+  { command: 'export', does: 'Derive an export command for eval, never printed to a terminal.' },
+  { command: 'sync', does: 'Push keys to a CI store without printing their values.' },
+  { command: 'update', does: 'Install the latest release, or pin a version with --version.' },
+];
+
+const evidence = [
+  { field: 'Platform', recorded: 'macOS · Linux, from a single Go binary' },
+  { field: 'Distribution', recorded: 'install.sh, or go install' },
+  { field: 'Verification', recorded: 'cosign keyless signing when cosign is available' },
+  { field: 'Update', recorded: 'xenv update, or --version to pin' },
+  { field: 'Source', recorded: 'public repository' },
+];
+
+const install = [
+  'curl -fsSL https://raw.githubusercontent.com/AgiMaulana/xenv/main/install.sh | sh',
+  'go install github.com/AgiMaulana/xenv@latest',
+  'xenv update',
+];
+---
+
+<BaseLayout
+  title="xenv"
+  description="xenv: a CLI that lets AI agents and tools discover which secrets exist and run commands that need them, without the value ever reaching stdout, a log or a transcript."
+>
+  <ProjectHero
+    name="xenv"
+    kind="Secret CLI for agents and developer tools"
+    lede="An AI agent that can see a .env will eventually print it. xenv lets an agent discover which secrets exist, check that a key is available, and run a command that needs it — while the value never reaches stdout, a log or a chat transcript."
+    actions={[
+      { href: '#install', label: 'Install', primary: true },
+      { href: repo, label: 'GitHub', external: true },
+      { href: `${repo}/releases`, label: 'Releases', external: true },
+    ]}
+    record={[
+      { label: 'Kind', value: 'Secret CLI' },
+      { label: 'Platform', value: 'macOS · Linux' },
+      { label: 'Built with', value: 'Go' },
+      { label: 'Licence', value: 'Not declared' },
+      { label: 'Install', value: 'install.sh · go install' },
+      { label: 'Source', value: 'public repository' },
+    ]}
+  />
+
+  <section class="sheet" style="margin-top: 40px;">
+    <figure class="artifact">
+      <div class="session">
+        <div class="session-head">
+          <span class="label">Session</span>
+          <span class="label">Redacted</span>
+        </div>
+        {demo.map((d) => (
+          <>
+            <div class="line">
+              <span class="prompt">$</span>
+              <code>{d.cmd}</code>
+            </div>
+            {d.out && (
+              <div class="line output">
+                <span></span>
+                <code>{d.out}</code>
+              </div>
+            )}
+          </>
+        ))}
+      </div>
+      <figcaption>Figure 1 — a redacted read, an existence check, and an injection into a child process</figcaption>
+    </figure>
+    <p class="note" style="margin-top: 6px;">Output as documented in the xenv repository.</p>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Why</span></div>
+      <div class="body">
+        <h2>Keep the value out of the transcript</h2>
+        <div class="prose" style="margin-top: 12px;">
+          <p>
+            Secret values leak through ordinary actions: echoing one to inspect it, catting a
+            <code>.env</code>, printing a command before running it, or pasting output into a summary.
+            Once a value lands in a transcript, log or commit, it is exposed.
+          </p>
+          <p>
+            xenv splits the question in two. “Which keys exist, and what are they called?” is
+            answered with redacted output. “Run something that needs the value” is answered by
+            putting the value into a child process and nowhere else.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Features</span></div>
+      <div class="body">
+        <h2>What it does</h2>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Capability register</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%;">Capability</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {capabilities.map((c) => (
+              <tr>
+                <th scope="row">{c.capability}</th>
+                <td data-label="What it does">{c.does}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Build</span></div>
+      <div class="body">
+        <h2>How it works</h2>
+        <div class="prose" style="margin-top: 12px;">
+          <p>
+            A single Go binary. It reads the process environment by default, or a
+            <code>KEY=VALUE</code> file with <code>-i</code>; blank lines and <code>#</code> comments
+            are ignored. A missing file is never a silent fallback: xenv warns on stderr, and JSON
+            output names the source it actually read.
+          </p>
+          <p>
+            <code>sync</code> refuses to run with no keys and no <code>-i</code> file, because that
+            would push the whole process environment.
+          </p>
+        </div>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Command register</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 22%;">Command</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {commands.map((c) => (
+              <tr>
+                <th scope="row">{c.command}</th>
+                <td data-label="What it does">{c.does}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Agent</span></div>
+      <div class="body">
+        <h2>The agent contract</h2>
+        <p class="prose" style="margin-top: 12px;">
+          xenv ships two ways to teach an agent to use it: a short instruction for
+          <code>AGENT.md</code> that always applies, and a skill that loads the full discover →
+          check → inject → export workflow on demand.
+        </p>
+        <p class="prose" style="margin-top: 10px;">
+          The instruction is guidance, not a security boundary. The redaction behaviour is the
+          enforcement layer.
+        </p>
+        <p class="note" style="margin-top: 16px;">
+          Prefer an existence check or a redacted read over retrieving a value at all.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Evidence</span></div>
+      <div class="body">
+        <h2>How it is distributed</h2>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Release record</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%;">Field</th>
+              <th scope="col">Recorded</th>
+            </tr>
+          </thead>
+          <tbody>
+            {evidence.map((e) => (
+              <tr>
+                <th scope="row">{e.field}</th>
+                <td data-label="Recorded">{e.recorded}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="install" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Install</span></div>
+      <div class="body">
+        <h2>Get it running</h2>
+        <p class="prose" style="margin-top: 12px;">
+          The one-line installer downloads the latest release, verifies it when cosign is available,
+          and installs to <code>/usr/local/bin</code>. Install elsewhere with
+          <code>XENV_INSTALL_DIR</code> when sudo is not wanted.
+        </p>
+        <div class="session" style="margin-top: 20px;">
+          <div class="session-head">
+            <span class="label">Terminal</span>
+            <span class="label">One-time</span>
+          </div>
+          {install.map((line) => (
+            <div class="line">
+              <span class="prompt">$</span>
+              <code>{line}</code>
+            </div>
+          ))}
+        </div>
+        <p class="note" style="margin-top: 14px;">
+          The installer verifies each binary with cosign keyless signing when cosign is available;
+          otherwise it skips verification with a warning.
+        </p>
+        <p style="margin-top: 16px; font-size: 14px;">
+          <a class="link" href={repo} target="_blank" rel="noopener">Repository</a>
+          {' · '}
+          <a class="link" href={`${repo}/releases`} target="_blank" rel="noopener">Releases</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <a class="backlink" href="/projects">← All projects</a>
+  </section>
+</BaseLayout>

@@ -166,6 +166,8 @@ reserved for provenance, because a person wrote those.
 
 **The No-Kicker Rule.** No eyebrow, overline or category label sits above a heading. Headings carry their own weight; the year in the gutter does the only orienting work.
 
+**The Quoted Text Rule.** Literal code, commands and JSON are set in Familjen Grotesk with tabular figures, not in a monospace. They are text quoted from the record, not a separate medium.
+
 ## Layout
 
 A single ruled sheet, `max-width: 1180px`, `24px` side padding. Sections are rows in a two-column
@@ -175,7 +177,10 @@ above its section.
 
 Vertical rhythm is `56–64px` between sections, `18px` inside record panels, and `15px` per table
 row. The hero is a two-column split at `900px` and up — copy left, a ruled admission panel `320px`
-wide on the right — collapsing to a single column below.
+wide on the right — collapsing to a single column below. Project records reuse the same split with
+the panel headed **Project record**. On a record that is not chronological, the `84px` gutter
+carries a short section name (Why, Features, Build, Evidence, Install) instead of a year; it never
+repeats the heading beside it.
 
 Tables fold rather than scroll on phones: the header row is hidden and each cell carries its column
 name as a `data-label` prefix. Embedded figures follow the same rule — the timeline plot is replaced
@@ -212,6 +217,27 @@ where a section truly changes. No one-sided accent bars, no pills, no rounded ca
 - **Style:** full-width, `border-collapse: collapse`, no vertical rules. Column heads are 11px uppercase muted ink with a `1px` ink rule beneath; body rows carry a hairline beneath and hover to raised paper.
 - **Figure cell:** display face, tabular numerals, no wrapping.
 - **Provenance cell:** annotation face in flag red — the hand-written note beside the measurement.
+
+### Artifact Plates
+- **Shape:** square, a full `1px` ink border on raised chart paper, no padding.
+- **Content:** a real raster at full sheet width, or a two-up pair of rasters at half width. The
+  plate is evidence, never decoration; it opens the record before any claim.
+- **Caption:** an 11px uppercase muted label (`Figure 1 — …`) beneath the plate.
+- **Provenance:** a `.note` hand line in flag red naming the source of the raster, directly under
+  the caption.
+
+### Recorded Sessions
+- **Shape:** a full `1px` ink border on raised chart paper, square corners.
+- **Head row:** two 11px uppercase labels (the medium and its qualifier) over a `1px` ink rule.
+- **Lines:** one hairline per line, a muted `$` prompt in an `18px` column, the command in Familjen
+  Grotesk with tabular figures, and output in secondary ink. No monospace.
+- **Use:** CLI transcripts, install sequences and command output; never a decorative terminal.
+
+### Project Records
+- **Register:** the `/projects` index is an observation table with Project, Kind (with a `.sub`
+  line for the stack), What it does and State columns. No cards.
+- **Detail record:** the project hero split plus the artifact plate, capability table, module
+  table, build record and install session. One raster or recorded session leads the page.
 
 ### Navigation
 - Fixed header band, `64px` tall, chart paper with a `2px` ink bottom rule. Wordmark at 15px/700, section links at 13.5px/600 in secondary ink, underlined in flag red when current. GitHub, theme toggle and the mobile menu sit as `34px` square icon buttons. Below `768px` the links move to a full-screen sheet with display-face entries and their state written at the right.

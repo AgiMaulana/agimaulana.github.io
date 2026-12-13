@@ -1,0 +1,299 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+
+const repo = 'https://github.com/AgiMaulana/ProxyMaxx';
+const site = 'https://agimaulana.github.io/ProxyMaxx/';
+
+const capabilities = [
+  {
+    capability: 'HTTPS interception',
+    does: 'A local root CA signs a per-host leaf certificate for traffic you choose to decrypt. Trust goes into the user domain, so there is no admin password and no privileged helper.',
+  },
+  {
+    capability: 'Client attribution',
+    does: 'Each connection is matched to the macOS process that owns it. The sidebar groups by app; the inspector names the bundle identifier, bundle path and pid.',
+  },
+  {
+    capability: 'Local Override',
+    does: 'Answer a request from a file or directory. Match by contains, wildcard, regex or exact, add a delay, and share a rule set as a ZIP bundle.',
+  },
+  {
+    capability: 'Map Remote · Reverse Proxy · DNS Spoofing',
+    does: 'Send a request to another origin, front a client that cannot use a proxy, or redirect a host’s dial. The capture keeps the URL the client asked for and names where it actually went.',
+  },
+  {
+    capability: 'Breakpoints · Scripting',
+    does: 'Pause and edit a request or response, or run JavaScript over it. A broken script is reported and the traffic is forwarded unchanged, under an execution-time limit.',
+  },
+  {
+    capability: 'WebSockets · HTTP/2',
+    does: 'WebSocket frames stay attached to the upgrade flow. An h2 tunnel is decoded into one flow per stream and grouped by connection.',
+  },
+  {
+    capability: 'HAR · Diff',
+    does: 'Export one flow or the filtered session as an HTTP Archive, and import one back as Local Override rules. Compare two exchanges side by side with changed lines marked.',
+  },
+  {
+    capability: 'Headless CLI · MCP',
+    does: 'proxymaxx-cli drives the same engine and rules from a shell; proxymaxx-cli mcp exposes them to an AI agent over stdio.',
+  },
+];
+
+const modules = [
+  { layer: 'FlowKit', owns: 'Flow and HTTP models, body formatting, the flow store and diff.' },
+  { layer: 'ClientKit', owns: 'Per-connection process attribution, app identity and icon lookup.' },
+  { layer: 'CertKit', owns: 'Root CA and per-host leaf generation, caching and storage.' },
+  {
+    layer: 'RuleKit',
+    owns: 'Matching, SSL Proxying policy, and every rewrite rule: Map Local, Map Remote, allow/block, reverse proxy, throttling, scripting and breakpoints.',
+  },
+  {
+    layer: 'ProxyKit',
+    owns: 'The NIO engine: CONNECT, TLS MITM, HTTP/2 decode, WebSocket relay and the scripting runtime.',
+  },
+  { layer: 'SystemKit', owns: 'System proxy, certificate trust and the browser bridge.' },
+  { layer: 'MCPKit', owns: 'The stdio JSON-RPC server that exposes the CLI surface to an agent.' },
+];
+
+const evidence = [
+  { field: 'Tests', recorded: 'End-to-end, driven with real curl and h2 clients' },
+  { field: 'Build', recorded: 'Universal arm64 + x86_64, built with SwiftPM' },
+  { field: 'Release', recorded: 'GitHub Actions on a vX.Y.Z tag: DMG and the Homebrew cask' },
+  { field: 'Signing', recorded: 'Ad-hoc signed, not notarised' },
+  { field: 'Diagnostics', recorded: 'Optional crash reporting, off by default' },
+];
+
+const install = [
+  'brew tap agimaulana/proxymaxx',
+  'brew trust --tap agimaulana/proxymaxx',
+  'brew install --cask agimaulana/proxymaxx/proxymaxx',
+];
+---
+
+<BaseLayout
+  title="ProxyMaxx"
+  description="ProxyMaxx: a free, MIT-licensed HTTP/HTTPS debugging proxy for macOS. Native Swift, TLS interception, WebSockets, Local Override, a headless CLI and an MCP server."
+>
+  <ProjectHero
+    name="ProxyMaxx"
+    kind="HTTP/HTTPS debugging proxy for macOS"
+    lede="ProxyMaxx sits between an app or a device and the network, decrypts TLS, and shows the traffic: headers, bodies, timings and WebSocket frames. A native SwiftUI app on a SwiftNIO engine — no licence key, paid tier or account."
+    actions={[
+      { href: 'https://github.com/AgiMaulana/ProxyMaxx/releases/latest', label: 'Download', primary: true, external: true },
+      { href: site, label: 'Website', external: true },
+      { href: repo, label: 'GitHub', external: true },
+    ]}
+    record={[
+      { label: 'Kind', value: 'Debugging proxy' },
+      { label: 'Platform', value: 'macOS 14 or later' },
+      { label: 'Built with', value: 'Swift · SwiftUI · SwiftNIO' },
+      { label: 'Licence', value: 'MIT · no paid tier', flag: true },
+      { label: 'Install', value: 'Homebrew cask · DMG' },
+    ]}
+  />
+
+  <section class="sheet" style="margin-top: 40px;">
+    <figure class="artifact">
+      <div class="plate">
+        <img
+          src="/projects/pm-main.webp"
+          alt="The ProxyMaxx window: the live traffic table, the method and status filter bar, and the flow inspector below."
+          width="1600"
+          height="1039"
+          decoding="async"
+        />
+      </div>
+      <figcaption>Figure 1 — the live traffic table and flow inspector</figcaption>
+    </figure>
+    <p class="note" style="margin-top: 6px;">Screenshot from the ProxyMaxx repository.</p>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Why</span></div>
+      <div class="body">
+        <h2>See the traffic, keep the Mac</h2>
+        <div class="prose" style="margin-top: 12px;">
+          <p>
+            The first question of any network bug is the same: what did the app actually send, and
+            what came back? ProxyMaxx answers it for HTTP and HTTPS with a live table, a flow
+            inspector and a per-app sidebar.
+          </p>
+          <p>
+            The category already had strong tools. ProxyMaxx takes the native route instead: a
+            SwiftUI app on a SwiftNIO engine, MIT-licensed, with no account and no paid tier.
+            Everything it ships is in the repository.
+          </p>
+          <p>
+            The choice that makes it usable every day is trust. The root CA goes into the user trust
+            domain, so intercepting HTTPS needs no administrator password and installs no privileged
+            helper.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Features</span></div>
+      <div class="body">
+        <h2>What it does</h2>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Capability register</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 30%;">Capability</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {capabilities.map((c) => (
+              <tr>
+                <th scope="row">{c.capability}</th>
+                <td data-label="What it does">{c.does}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 44px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Shown</span></div>
+      <div class="body">
+        <figure class="artifact">
+          <div class="artifact-pair">
+            <div class="plate">
+              <img
+                src="/projects/pm-apps.webp"
+                alt="The ProxyMaxx sidebar grouped by app, with curl and Xcode icons and flow counts, and the Client column naming the app behind each row."
+                width="1600"
+                height="968"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="plate">
+              <img
+                src="/projects/pm-local.webp"
+                alt="The Local Override window, with a flat ordered rule table and ZIP import and export controls."
+                width="1600"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <figcaption>Figure 2 — app attribution and the Local Override rule list</figcaption>
+        </figure>
+        <p class="note" style="margin-top: 6px;">Screenshots from the ProxyMaxx repository.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Build</span></div>
+      <div class="body">
+        <h2>How it is built</h2>
+        <p class="prose" style="margin-top: 12px;">
+          SwiftUI in front, a SwiftNIO proxy engine underneath. Certificate generation, process
+          attribution, rule matching and flow recording are separate modules, so the headless CLI
+          and the MCP server run the same code as the window.
+        </p>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Module register</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 22%;">Layer</th>
+              <th scope="col">What it owns</th>
+            </tr>
+          </thead>
+          <tbody>
+            {modules.map((m) => (
+              <tr>
+                <th scope="row">{m.layer}</th>
+                <td data-label="Owns">{m.owns}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="note" style="margin-top: 16px;">
+          Two NIO details the engine depends on: the HTTP decoders are write-observing codecs, so
+          they sit after their encoder; and after CONNECT the decoder stops parsing for good, so the
+          codec is replaced while the tunnel handler stays.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Evidence</span></div>
+      <div class="body">
+        <h2>How it is verified</h2>
+        <p class="prose" style="margin-top: 12px;">
+          The tests drive the real thing: integration tests start the proxy and send traffic through
+          it with curl, h2 clients and a WebSocket client.
+        </p>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Build record</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%;">Field</th>
+              <th scope="col">Recorded</th>
+            </tr>
+          </thead>
+          <tbody>
+            {evidence.map((e) => (
+              <tr>
+                <th scope="row">{e.field}</th>
+                <td data-label="Recorded">{e.recorded}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Install</span></div>
+      <div class="body">
+        <h2>Get it running</h2>
+        <p class="prose" style="margin-top: 12px;">
+          Homebrew is the shortest path. The cask clears the quarantine attribute, so the app opens
+          without a Gatekeeper warning.
+        </p>
+        <div class="session" style="margin-top: 20px;">
+          <div class="session-head">
+            <span class="label">Terminal</span>
+            <span class="label">Homebrew</span>
+          </div>
+          {install.map((line) => (
+            <div class="line">
+              <span class="prompt">$</span>
+              <code>{line}</code>
+            </div>
+          ))}
+        </div>
+        <p style="margin-top: 16px; font-size: 14px;">
+          <a class="link" href={site} target="_blank" rel="noopener">Website</a>
+          {' · '}
+          <a class="link" href={`${site}docs/`} target="_blank" rel="noopener">Docs</a>
+          {' · '}
+          <a class="link" href={`${repo}/releases`} target="_blank" rel="noopener">Releases</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <a class="backlink" href="/projects">← All projects</a>
+  </section>
+</BaseLayout>

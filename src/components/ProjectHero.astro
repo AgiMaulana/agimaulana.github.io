@@ -1,0 +1,59 @@
+---
+interface Action {
+  href: string;
+  label: string;
+  primary?: boolean;
+  external?: boolean;
+}
+
+interface Row {
+  label: string;
+  value: string;
+  flag?: boolean;
+}
+
+interface Props {
+  name: string;
+  kind: string;
+  lede: string;
+  actions: Action[];
+  record: Row[];
+}
+
+const { name, kind, lede, actions, record } = Astro.props;
+---
+
+<section class="sheet" style="padding-top: 52px;">
+  <div class="project-hero">
+    <div>
+      <h1>{name}</h1>
+      <p class="project-kind">{kind}</p>
+      <p class="prose" style="margin-top: 14px;">{lede}</p>
+      <div class="flex flex-wrap gap-2" style="margin-top: 22px;">
+        {actions.map((a) => (
+          <a
+            href={a.href}
+            id={a.primary ? 'project-cta' : undefined}
+            class={a.primary ? 'btn btn-primary' : 'btn btn-secondary'}
+            target={a.external ? '_blank' : undefined}
+            rel={a.external ? 'noopener' : undefined}
+          >
+            {a.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="record-panel">
+      <p class="label record-head">Project record</p>
+      <dl>
+        {record.map((r) => (
+          <div class="row">
+            <dt>{r.label}</dt>
+            <dd>{r.flag ? <span class="flag">{r.value}</span> : r.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
