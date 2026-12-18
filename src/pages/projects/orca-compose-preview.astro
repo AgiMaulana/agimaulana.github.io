@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+
+const repo = 'https://github.com/AgiMaulana/orca-compose-preview';
+const pluginUrl = 'https://orca.dev/plugins/agimaulana/orca-compose-preview';
+
+const capabilities = [
+  {
+    capability: 'Host-side rendering',
+    does: 'Uses Android CLI (android preview list and android preview render) to build and render @Preview composables directly on the host, with no emulator required.',
+  },
+  {
+    capability: 'Sidebar & gallery',
+    does: 'Lists workspace files containing @Preview functions in the Compose Preview sidebar, and opens a per-file gallery with individual Run, Rerender and Run all controls.',
+  },
+  {
+    capability: 'Custom Kotlin editor',
+    does: 'Registers as the default .kt editor with an inline ▶ gutter control beside each @Preview function, a Preview Pane toggle, and Orca’s Source view toggle.',
+  },
+  {
+    capability: 'Content-keyed PNG cache',
+    does: 'Stores rendered PNGs in the OS user cache directory (512 MiB cap, 30-day eviction) keyed by workspace, preview, build variant, JDK, CLI settings and file metadata.',
+  },
+  {
+    capability: 'JDK & variant resolution',
+    does: 'Selects a JDK from plugin settings, Gradle/Android Studio configuration or installed JDK 21+, and falls back to devDebug or the first available debug variant when debug is absent.',
+  },
+  {
+    capability: 'Process control',
+    does: 'Supports cancelling an in-flight Android CLI render, refreshing saved files, and clearing cached previews per workspace.',
+  },
+];
+
+const settings = [
+  {
+    key: 'androidExecutable',
+    does: 'Executable name or absolute path to android; auto-detects common SDK paths and system PATH when blank.',
+  },
+  {
+    key: 'javaHome',
+    does: 'Optional JDK home passed as JAVA_HOME to Android CLI and its Gradle subprocesses.',
+  },
+  {
+    key: 'buildVariant',
+    does: 'Optional build variant such as stagingDebug; selects a debug variant automatically when blank.',
+  },
+];
+
+const evidence = [
+  { field: 'Runtime', recorded: 'Orca >= 1.4.291 (trusted-worker execution, pluginApi 1)' },
+  { field: 'Android CLI', recorded: '1.1.16717390 or newer (android preview list / render)' },
+  { field: 'Scope', recorded: 'Local Android workspaces with a working Gradle build' },
+  { field: 'Licence', recorded: 'MIT' },
+  { field: 'Source', recorded: 'Public repository and Orca Plugin Directory' },
+];
+
+const install = [
+  'brew tap android/tap && brew install android-cli',
+  'android --version',
+  'orca plugin validate .',
+];
+---
+
+<BaseLayout
+  title="Compose Preview for Orca"
+  description="Compose Preview for Orca: browse and render Jetpack Compose @Preview functions in a local Android workspace using the Android CLI, without an emulator."
+>
+  <ProjectHero
+    name="Compose Preview for Orca"
+    kind="Orca plugin for Jetpack Compose"
+    lede="Editing Compose UI outside Android Studio usually means losing @Preview renders or booting an emulator. Compose Preview brings the preview gallery and inline gutter actions into Orca, rendering on the host via the Android CLI."
+    actions={[
+      { href: pluginUrl, label: 'Orca Plugin', primary: true, external: true },
+      { href: repo, label: 'GitHub', external: true },
+    ]}
+    record={[
+      { label: 'Kind', value: 'Orca plugin' },
+      { label: 'Requires', value: 'Orca >= 1.4.291 · Android CLI' },
+      { label: 'Built with', value: 'JavaScript · Android CLI' },
+      { label: 'Licence', value: 'MIT' },
+      { label: 'Install', value: 'Orca Plugin Directory' },
+    ]}
+  />
+
+  <section class="sheet" style="margin-top: 40px;">
+    <figure class="artifact">
+      <div class="plate">
+        <img
+          src="/projects/orca-compose-preview.jpeg"
+          alt="Compose Preview in Orca showing Kotlin source alongside rendered Jetpack Compose preview PNGs."
+          width="2513"
+          height="1632"
+          decoding="async"
+        />
+      </div>
+      <figcaption>Figure 1 — Kotlin source and rendered @Preview gallery inside Orca</figcaption>
+    </figure>
+    <p class="note" style="margin-top: 6px;">Screenshot from the orca-compose-preview repository.</p>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Why</span></div>
+      <div class="body">
+        <h2>Render previews without leaving the workspace</h2>
+        <div class="prose" style="margin-top: 12px;">
+          <p>
+            Agentic workspaces make code edits fast, but verifying Jetpack Compose UI still forced
+            a context switch back to Android Studio or a running emulator.
+          </p>
+          <p>
+            Compose Preview wires Android CLI’s <code>android preview list</code> and
+            <code>android preview render</code> into Orca’s sidebar and custom Kotlin editor,
+            caching rendered PNGs outside the project directory so unchanged previews open
+            immediately.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Features</span></div>
+      <div class="body">
+        <h2>What it does</h2>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Capability register</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%;">Capability</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {capabilities.map((c) => (
+              <tr>
+                <th scope="row">{c.capability}</th>
+                <td data-label="What it does">{c.does}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Build</span></div>
+      <div class="body">
+        <h2>How it works</h2>
+        <div class="prose" style="margin-top: 12px;">
+          <p>
+            A trusted-worker plugin (<code>worker/main.mjs</code>) scans saved Kotlin files for
+            <code>androidx.compose.ui.tooling.preview.Preview</code> imports, aliases and
+            fully qualified annotations, inferring Gradle targets from
+            <code>settings.gradle[.kts]</code> and <code>build.gradle[.kts]</code>.
+          </p>
+          <p>
+            Cached PNGs live in the OS cache directory (overridable via
+            <code>ORCA_COMPOSE_PREVIEW_CACHE_DIR</code>) and invalidate automatically when source,
+            resource or build files change.
+          </p>
+        </div>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Plugin settings</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%;">Setting</th>
+              <th scope="col">What it controls</th>
+            </tr>
+          </thead>
+          <tbody>
+            {settings.map((s) => (
+              <tr>
+                <th scope="row"><code>{s.key}</code></th>
+                <td data-label="What it controls">{s.does}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Evidence</span></div>
+      <div class="body">
+        <h2>Runtime record</h2>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Plugin record</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%;">Field</th>
+              <th scope="col">Recorded</th>
+            </tr>
+          </thead>
+          <tbody>
+            {evidence.map((e) => (
+              <tr>
+                <th scope="row">{e.field}</th>
+                <td data-label="Recorded">{e.recorded}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="install" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Install</span></div>
+      <div class="body">
+        <h2>Get it running</h2>
+        <p class="prose" style="margin-top: 12px;">
+          Install the Android CLI (1.1.16717390 or newer), then install Compose Preview from the
+          Orca Plugin Directory and open <strong>Compose Preview</strong> in the right sidebar.
+        </p>
+        <div class="session" style="margin-top: 20px;">
+          <div class="session-head">
+            <span class="label">Terminal</span>
+            <span class="label">Prerequisites &amp; local check</span>
+          </div>
+          {install.map((line) => (
+            <div class="line">
+              <span class="prompt">$</span>
+              <code>{line}</code>
+            </div>
+          ))}
+        </div>
+        <p style="margin-top: 16px; font-size: 14px;">
+          <a class="link" href={pluginUrl} target="_blank" rel="noopener">Orca Plugin Directory</a>
+          {' · '}
+          <a class="link" href={repo} target="_blank" rel="noopener">GitHub repository</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <a class="backlink" href="/projects">← All projects</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+
+const repo = 'https://github.com/AgiMaulana/orca-kotlin-lsp';
+const pluginUrl = 'https://orca.dev/plugins/agimaulana/orca-kotlin-lsp';
+
+const capabilities = [
+  {
+    capability: 'Custom Kotlin editor',
+    does: 'Offline CodeMirror 6 editor for .kt and .kts files with Cmd+Click go-to-definition, Find Usages, Incoming Callers, Implementations, hover types/KDoc and inline diagnostics.',
+  },
+  {
+    capability: 'Android Studio shortcuts',
+    does: 'Maps familiar bindings: Cmd+B / F12 for definition, Alt+F7 / Shift+F12 for usages, Cmd+Alt+B for implementations, Ctrl+Alt+H for call hierarchy, Ctrl+T for Refactor This, Shift+F6 / F2 for Rename, and Alt+Backspace for Safe Delete.',
+  },
+  {
+    capability: 'Sidebar & status bar',
+    does: 'Provides a panel for browsing usages/callers, searching workspace symbols and viewing compiler diagnostics, plus a status bar control to start or restart the workspace daemon.',
+  },
+  {
+    capability: 'Shared warm daemon',
+    does: 'Runs one kotlin-lsp --multi-client daemon per workspace, shared between the editor UI and AI agents so both reuse the same warm Gradle and Kotlin index.',
+  },
+  {
+    capability: 'Bundled MCP server',
+    does: 'Registers mcp/server.mjs automatically via contributes.mcpServers, giving every Orca agent 9 semantic Kotlin tools without manual configuration.',
+  },
+  {
+    capability: 'JDK & idle management',
+    does: 'Auto-detects a full JDK with jlink (OpenJDK 21/17 or Android Studio JBR) for AGP JdkImageTransform, and shuts down inactive daemons after a configurable idle timeout.',
+  },
+];
+
+const mcpTools = [
+  { tool: 'kotlin_definition', does: 'Jump to a symbol definition (1-based line and column).' },
+  { tool: 'kotlin_references', does: 'Find all semantic usages across the workspace.' },
+  { tool: 'kotlin_implementations', does: 'Find interface or abstract class implementations.' },
+  { tool: 'kotlin_call_hierarchy', does: 'Inspect incoming callers or outgoing callees.' },
+  { tool: 'kotlin_hover', does: 'Read inferred type signatures and KDoc.' },
+  { tool: 'kotlin_document_symbols', does: 'List declarations inside a file.' },
+  { tool: 'kotlin_workspace_symbols', does: 'Search symbols across the workspace.' },
+  { tool: 'kotlin_diagnostics', does: 'Read compiler errors and warnings.' },
+  { tool: 'kotlin_lsp_status', does: 'Check shared daemon and indexing status.' },
+];
+
+const evidence = [
+  { field: 'Runtime', recorded: 'Orca >= 1.4.300 (trusted-worker execution, pluginApi 1)' },
+  { field: 'Language server', recorded: 'JetBrains kotlin-lsp (--multi-client)' },
+  { field: 'MCP transport', recorded: 'Standalone zero-dependency stdio server (mcp/server.mjs)' },
+  { field: 'Licence', recorded: 'MIT' },
+  { field: 'Source', recorded: 'Public repository and Orca Plugin Directory' },
+];
+
+const install = [
+  'brew install JetBrains/utils/kotlin-lsp',
+  'orca plugin validate . --json',
+  'orca plugin test . --json',
+];
+---
+
+<BaseLayout
+  title="Kotlin LSP for Orca"
+  description="Kotlin LSP for Orca: JetBrains kotlin-lsp navigation, refactoring, diagnostics, and a shared 9-tool MCP server for AI agents."
+>
+  <ProjectHero
+    name="Kotlin LSP for Orca"
+    kind="Orca plugin & MCP server for Kotlin"
+    lede="Android developers moving to an agentic workspace miss semantic Kotlin navigation, refactoring and compiler diagnostics — and agents miss them too. Kotlin LSP brings JetBrains kotlin-lsp into Orca and shares one warm workspace daemon with a bundled 9-tool MCP server."
+    actions={[
+      { href: pluginUrl, label: 'Orca Plugin', primary: true, external: true },
+      { href: repo, label: 'GitHub', external: true },
+    ]}
+    record={[
+      { label: 'Kind', value: 'Orca plugin · MCP' },
+      { label: 'Requires', value: 'Orca >= 1.4.300 · kotlin-lsp' },
+      { label: 'Built with', value: 'TypeScript · CodeMirror 6 · MCP' },
+      { label: 'Licence', value: 'MIT' },
+      { label: 'Install', value: 'Orca Plugin Directory' },
+    ]}
+  />
+
+  <section class="sheet" style="margin-top: 40px;">
+    <figure class="artifact">
+      <div class="plate">
+        <img
+          src="/projects/orca-kotlin-lsp.png"
+          alt="Kotlin LSP in Orca showing the custom Kotlin editor with Cmd+Click hover documentation, live diagnostics, symbol pills, and the Find Usages sidebar panel."
+          width="1600"
+          height="1000"
+          decoding="async"
+        />
+      </div>
+      <figcaption>Figure 1 — custom Kotlin editor with hover docs, diagnostics and Find Usages panel</figcaption>
+    </figure>
+    <p class="note" style="margin-top: 6px;">Cover image from the orca-kotlin-lsp repository.</p>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Why</span></div>
+      <div class="body">
+        <h2>One warm Kotlin index for both editor and agent</h2>
+        <div class="prose" style="margin-top: 12px;">
+          <p>
+            Text search is a poor substitute for Kotlin’s type system and Gradle project graph.
+            Without an LSP, both the developer and the AI agent end up grepping for symbols across
+            modules.
+          </p>
+          <p>
+            Running JetBrains <code>kotlin-lsp</code> in <code>--multi-client</code> mode lets the
+            custom CodeMirror 6 editor and the bundled <code>mcp/server.mjs</code> connect to the
+            same per-workspace daemon, avoiding duplicate Gradle imports and RAM overhead.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Features</span></div>
+      <div class="body">
+        <h2>What it does</h2>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Capability register</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%;">Capability</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {capabilities.map((c) => (
+              <tr>
+                <th scope="row">{c.capability}</th>
+                <td data-label="What it does">{c.does}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">MCP</span></div>
+      <div class="body">
+        <h2>Bundled agent tools</h2>
+        <div class="prose" style="margin-top: 12px;">
+          <p>
+            Declared under <code>contributes.mcpServers</code> in <code>orca-plugin.json</code>, the
+            MCP server activates automatically in Orca and can also run standalone over stdio in
+            external clients such as Claude Code, Cursor or Codex.
+          </p>
+        </div>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>MCP tool register</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 32%;">Tool</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {mcpTools.map((t) => (
+              <tr>
+                <th scope="row"><code>{t.tool}</code></th>
+                <td data-label="What it does">{t.does}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Evidence</span></div>
+      <div class="body">
+        <h2>Runtime record</h2>
+        <table class="obs" style="margin-top: 22px;">
+          <caption>Plugin record</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%;">Field</th>
+              <th scope="col">Recorded</th>
+            </tr>
+          </thead>
+          <tbody>
+            {evidence.map((e) => (
+              <tr>
+                <th scope="row">{e.field}</th>
+                <td data-label="Recorded">{e.recorded}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="install" style="margin-top: 56px;">
+    <div class="chart-row">
+      <div class="gutter"><span class="year">Install</span></div>
+      <div class="body">
+        <h2>Get it running</h2>
+        <p class="prose" style="margin-top: 12px;">
+          Install JetBrains <code>kotlin-lsp</code> and ensure a full JDK with <code>jlink</code> is
+          available, then install Kotlin LSP from the Orca Plugin Directory.
+        </p>
+        <div class="session" style="margin-top: 20px;">
+          <div class="session-head">
+            <span class="label">Terminal</span>
+            <span class="label">Prerequisites &amp; local check</span>
+          </div>
+          {install.map((line) => (
+            <div class="line">
+              <span class="prompt">$</span>
+              <code>{line}</code>
+            </div>
+          ))}
+        </div>
+        <p style="margin-top: 16px; font-size: 14px;">
+          <a class="link" href={pluginUrl} target="_blank" rel="noopener">Orca Plugin Directory</a>
+          {' · '}
+          <a class="link" href={repo} target="_blank" rel="noopener">GitHub repository</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="margin-top: 56px;">
+    <a class="backlink" href="/projects">← All projects</a>
+  </section>
+</BaseLayout>

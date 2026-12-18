@@ -31,6 +31,28 @@ export const projects: Project[] = [
     status: 'Public source',
     repo: 'https://github.com/AgiMaulana/xenv',
   },
+  {
+    slug: 'orca-compose-preview',
+    name: 'Compose Preview for Orca',
+    kind: 'Orca plugin',
+    builtWith: 'JavaScript · Android CLI',
+    summary:
+      'Browses and renders Jetpack Compose @Preview functions inside Orca using the Android CLI, with host-side PNG caching and no emulator required.',
+    status: 'MIT licence',
+    repo: 'https://github.com/AgiMaulana/orca-compose-preview',
+    site: 'https://orca.dev/plugins/agimaulana/orca-compose-preview',
+  },
+  {
+    slug: 'orca-kotlin-lsp',
+    name: 'Kotlin LSP for Orca',
+    kind: 'Orca plugin',
+    builtWith: 'TypeScript · CodeMirror 6 · MCP',
+    summary:
+      'Brings JetBrains kotlin-lsp navigation, refactoring and compiler diagnostics to Orca, sharing one warm workspace daemon with a 9-tool MCP server.',
+    status: 'MIT licence',
+    repo: 'https://github.com/AgiMaulana/orca-kotlin-lsp',
+    site: 'https://orca.dev/plugins/agimaulana/orca-kotlin-lsp',
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)!;
